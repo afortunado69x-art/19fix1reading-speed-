@@ -1,0 +1,28 @@
+workflows:
+  android-workflow:
+    name: Android Workflow
+    max_build_duration: 60
+    instance_type: mac_mini_m1
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Get Flutter packages
+        script: |
+          flutter packages pub get
+      - name: Build Android APK
+        script: |
+          flutter build apk --release --no-tree-shake-icons
+          echo "--- APK location ---"
+          find . -name "*.apk" 2>/dev/null
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/apk/**/*.apk
+      - "**/*.apk"
+    publishing:
+      email:
+        recipients:
+          - afortunado69x@gmail.com
+        notify:
+          success: true
+          failure: true
